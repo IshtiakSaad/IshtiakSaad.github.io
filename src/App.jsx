@@ -1,29 +1,25 @@
-import AboutMe from "./components/AboutMe";
-import ContactInfo from "./components/ContactInfo";
-import Education from "./components/Education";
-import Footer from "./components/Footer";
-import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
-import ProjectsSection from "./components/ProjectSection";
+import Hero from "./components/Hero";
+import AboutMe from "./components/AboutMe";
 import Skills from "./components/Skills";
+import ProjectSection from "./components/ProjectSection";
+import Education from "./components/Education";
+import ContactInfo from "./components/ContactInfo";
+import Footer from "./components/Footer";
 
-const App = () => {
+export default function App() {
   return (
-    <div className="flex flex-col bg-gradient-to-r from-black via-gray-900 to-gray-800 min-h-screen font-mono">
-      <Navbar></Navbar>
-
-      <div className="flex-grow pt-20 pb-20 container mx-auto px-6">
-        <Hero></Hero>
-        <AboutMe></AboutMe>
-        <Skills></Skills>
-        <Education></Education>
-        <ProjectsSection></ProjectsSection>
-        <ContactInfo></ContactInfo>
-      </div>
-
-      <Footer></Footer>
+    <div className="flex flex-col min-h-screen bg-[#040404] text-[#ccc]">
+      <Navbar />
+      <main className="flex-grow">
+        <Hero />
+        <AboutMe />
+        <Skills />
+        <Education />
+        <ProjectSection />
+        <ContactInfo />
+      </main>
+      <Footer />
     </div>
   );
-};
-
-export default App;
+}

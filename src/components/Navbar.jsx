@@ -1,75 +1,122 @@
-import { useState } from "react";
-import { FiMenu, FiX } from "react-icons/fi";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import useActiveSection from "../hooks/useActiveSection";
+import { scrollTo } from "../utils/scroll";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const NAV = [
+  { id: "about",     label: "about"      },
+  { id: "stack",     label: "stack"      },
+  { id: "projects",  label: "projects"   },
+  { id: "education", label: "education"  },
+  { id: "contact",   label: "contact"    },
+];
 
-  return (
-    <nav className="fixed top-0 left-0 w-full bg-gradient-to-r from-black via-gray-900 to-gray-800 text-white shadow-lg border-t-[1px] border-b-[1px] border-zinc-500 z-50 backdrop-blur-lg">
-      <div className="px-4 flex items-center justify-between ">
-        {/* Name on the far left */}
-        <div className="flex items-center">
-          <div className="text-green-400 font-mono text-lg font-bold md:pl-12 md:pr-16 py-2 border-zinc-500 md:border-r-[1px]">
-            <span className="text-green-400">&lt;/&gt; </span>
-            <a href="/">ishtiak-saad</a>
-          </div>
-        </div>
-
-        {/* Desktop Links */}
-        <div className="hidden md:flex md:space-x-6 font-mono text-sm text-gray-400">
-          <a href="#_about-me" className="hover:text-orange-400 transition duration-300">
-            _about-me
-          </a>
-          <a href="#_projects" className="hover:text-orange-400 transition duration-300">
-            _projects
-          </a>
-          <a href="#_education" className="hover:text-orange-400 transition duration-300">
-            _education
-          </a>
-        </div>
-
-        {/* Contact button */}
-        <div className="hidden md:block">
-          <a
-            href="#contact"
-            className="text-green-500 font-bold hover:text-orange-400 font-mono md:pl-16 md:pr-12 py-3 md:border-l-[1px] border-zinc-500 transition duration-300"
-          >
-            _contact-me
-          </a>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <div className="lg:hidden">
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="text-gray-400 hover:text-orange-400 transition duration-300"
-          >
-            {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Dropdown Menu */}
-      <div
-        className={`md:hidden flex flex-col bg-gray-900 text-white font-mono text-center transition-all duration-300 ${
-          isOpen ? "opacity-100 max-h-screen py-4" : "opacity-0 max-h-0 overflow-hidden"
-        }`}
-      >
-        <a href="#_about-me" className="py-2 hover:text-orange-400" onClick={() => setIsOpen(false)}>
-          _about-me
-        </a>
-        <a href="#_projects" className="py-2 hover:text-orange-400" onClick={() => setIsOpen(false)}>
-          _projects
-        </a>
-        <a href="#_education" className="py-2 hover:text-orange-400" onClick={() => setIsOpen(false)}>
-          _education
-        </a>
-        <a href="#contact" className="py-2 hover:text-orange-400" onClick={() => setIsOpen(false)}>
-          _contact-me
-        </a>
-      </div>
-    </nav>
-  );
+const S = {
+  logoBtn: {
+    background: "none",
+    border: "none",
+    cursor: "pointer",
+    fontFamily: "monospace",
+    fontSize: 13,
+    letterSpacing: 1,
+    display: "flex",
+    alignItems: "center",
+  },
+  navBtn: {
+    background: "none",
+    border: "none",
+    cursor: "pointer",
+    fontFamily: "monospace",
+    fontSize: 11,
+    letterSpacing: 1.5,
+    textTransform: "lowercase",
+    transition: "color 0.2s",
+    padding: "2px 0",
+  },
+  resumeLink: {
+    fontFamily: "monospace",
+    fontSize: 11,
+    border: "1px solid rgba(74, 222, 128, 0.2)",
+    color: "#4ade80",
+    padding: "6px 14px",
+    textDecoration: "none",
+    letterSpacing: 1,
+    transition: "all 0.2s",
+  },
 };
 
-export default Navbar;
+export default function Navbar() {
+  const active = useActiveSection();
+  const [scrolled, setScrolled] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 30);
+    window.addEventListener("scroll", fn, { passive: true });
+    return () => window.removeEventListener("scroll", fn);
+  }, []);
+
+  const handleNav = (id) => {
+    if (location.pathname !== "/") {
+      navigate(`/#${id}`);
+    } else {
+      scrollTo(id);
+    }
+  };
+
+  const handleLogoClick = () => {
+    if (location.pathname !== "/") {
+      navigate("/#hero");
+    } else {
+      scrollTo("hero");
+    }
+  };
+
+  return (
+    <header style={{
+      position: "fixed",
+      top: 0,
+      left: 0,
+      right: 0,
+      zIndex: 200,
+      height: 56,
+      background: scrolled ? "rgba(4,4,4,0.94)" : "transparent",
+      backdropFilter: scrolled ? "blur(20px)" : "none",
+      borderBottom: scrolled ? "1px solid #141414" : "1px solid transparent",
+      transition: "all 0.35s ease",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      padding: "0 clamp(20px, 5vw, 64px)",
+    }}>
+      <button onClick={handleLogoClick} style={S.logoBtn}>
+        <span style={{ color: "#4ade80" }}>IS</span>
+        <span style={{ color: "#333", margin: "0 4px" }}>/</span>
+        <span style={{ color: "#666" }}>backend · ai</span>
+      </button>
+
+      <nav style={{ display: "flex", alignItems: "center", gap: 28 }}>
+        {NAV.map(n => (
+          <button key={n.id} onClick={() => handleNav(n.id)} style={{
+            ...S.navBtn,
+            color: active === n.id ? "#f0f0f0" : "#3a3a3a",
+            borderBottom: active === n.id ? "1px solid #4ade80" : "1px solid transparent",
+            paddingBottom: 2,
+          }}>
+            {n.label}
+          </button>
+        ))}
+        <a
+          href="https://drive.google.com/file/d/16lk6FfJ2pBPmDxcxzsUoRuHYJ6Gz9xFG/view?usp=sharing"
+          style={S.resumeLink}
+          target="_blank"
+          onMouseEnter={e => { e.currentTarget.style.background = "#4ade80"; e.currentTarget.style.color = "#000"; }}
+          onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#4ade80"; }}
+        >
+          résumé ↗
+        </a>
+      </nav>
+    </header>
+  );
+}

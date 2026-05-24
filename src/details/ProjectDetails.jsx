@@ -1,95 +1,247 @@
-import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { PROJECTS } from "../data/portfolioData";
 
-const ProjectDetails = () => {
+const S = {
+  sectionLabel: {
+    fontFamily: "monospace",
+    fontSize: 10,
+    color: "#333",
+    letterSpacing: 3,
+    textTransform: "uppercase",
+  },
+  sectionHeading: {
+    fontSize: "clamp(28px, 4vw, 46px)",
+    fontWeight: 800,
+    fontFamily: "'Georgia', 'Times New Roman', serif",
+    color: "#f0ede8",
+    letterSpacing: -1.5,
+    lineHeight: 1.1,
+  },
+  backLink: {
+    fontFamily: "monospace",
+    fontSize: 11,
+    color: "#666",
+    textDecoration: "none",
+    letterSpacing: 1,
+    transition: "color 0.2s",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 8,
+    marginBottom: 40,
+    background: "none",
+    border: "none",
+    cursor: "pointer",
+  },
+  quietLink: {
+    fontFamily: "monospace",
+    fontSize: 11,
+    color: "#444",
+    textDecoration: "none",
+    letterSpacing: 1,
+    transition: "color 0.2s",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 6,
+  },
+};
+
+export default function ProjectDetails() {
   const { projectId } = useParams();
-  const [project, setProject] = useState(null);
+  const navigate = useNavigate();
+  const project = PROJECTS.find((p) => p.id === projectId);
 
+  // Scroll to top on route mount
   useEffect(() => {
-    fetch("../../public/projects.json") // Adjust path if needed
-      .then((res) => res.json())
-      .then((data) => {
-        const foundProject = data.find((p) => p.id === projectId);
-        setProject(foundProject);
-      })
-      .catch((err) => console.error("Error fetching project data:", err));
+    window.scrollTo(0, 0);
   }, [projectId]);
 
   if (!project) {
     return (
-      <div className="text-center text-red-500 font-mono mt-10">
-        Project not found.
+      <div style={{
+        minHeight: "80vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "#040404",
+        color: "#ccc",
+        fontFamily: "monospace"
+      }}>
+        <p style={{ color: "#ef4444", marginBottom: 20 }}>Project not found.</p>
+        <Link to="/#projects" style={{ color: "#4ade80", textDecoration: "underline" }}>
+          Back to home
+        </Link>
       </div>
     );
   }
 
+  const handleBack = () => {
+    // If there is history, navigate back, otherwise go to homepage projects section
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/#projects");
+    }
+  };
+
   return (
-    <div className="max-w-4xl mx-auto p-8 text-gray-300">
-      <h1 className="text-3xl font-bold text-green-400 font-mono">{project.name}</h1>
+    <div style={{ 
+      minHeight: "85vh", 
+      background: "#040404", 
+      color: "#ccc",
+      padding: "100px clamp(20px, 5vw, 64px) 140px"
+    }}>
+      <div style={{ maxWidth: 900, margin: "0 auto" }}>
+        
+        {/* Back Link */}
+        <button 
+          onClick={handleBack} 
+          style={S.backLink}
+          onMouseEnter={e => e.currentTarget.style.color = "#4ade80"}
+          onMouseLeave={e => e.currentTarget.style.color = "#666"}
+        >
+          ← back to work
+        </button>
 
-      <img src={project.image} alt={project.name} className="w-full mt-6 rounded-lg shadow-lg border border-gray-700" />
+        {/* Header Section */}
+        <header style={{ borderBottom: "1px solid #141414", paddingBottom: 40, marginBottom: 48 }}>
+          <div style={{ 
+            fontFamily: "monospace", 
+            fontSize: 11, 
+            color: project.accentColor, 
+            letterSpacing: 2, 
+            textTransform: "uppercase",
+            marginBottom: 16
+          }}>
+            {project.domain}
+          </div>
+          <h1 style={{ 
+            fontSize: "clamp(36px, 5vw, 60px)", 
+            fontWeight: 800, 
+            fontFamily: "'Georgia', serif", 
+            color: "#f0ede8", 
+            letterSpacing: -1.5,
+            lineHeight: 1.1,
+            marginBottom: 16
+          }}>
+            {project.name}
+          </h1>
+          <p style={{ 
+            fontSize: 14, 
+            color: "#666", 
+            fontFamily: "monospace", 
+            lineHeight: 1.6 
+          }}>
+            {project.tagline}
+          </p>
+        </header>
 
-      <p className="mt-6 text-lg text-gray-400">{project.description}</p>
+        {/* Project details content grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          
+          {/* Main Details (Col-span-2) */}
+          <div className="md:col-span-2" style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+            <div>
+              <div style={{ fontFamily: "monospace", fontSize: 10, color: "#333", letterSpacing: 2, textTransform: "uppercase", marginBottom: 16 }}>
+                PROJECT OVERVIEW
+              </div>
+              <p style={{ fontSize: 15, color: "#888", lineHeight: 1.9 }}>
+                {project.description}
+              </p>
+            </div>
 
-      {/* Tech Stack */}
-      <div className="mt-6">
-        <h2 className="text-xl font-semibold text-orange-400">Tech Stack:</h2>
-        <div className="flex flex-wrap gap-2 mt-2">
-          {project.mainTechStack.map((tech, index) => (
-            <span key={index} className="px-3 py-1 bg-gray-900 border border-gray-700 text-gray-300 text-sm font-mono rounded-lg">
-              {tech}
-            </span>
-          ))}
+            {/* Engineering Note Card */}
+            <div style={{ border: "1px solid #161616", background: "#0a0a0a" }}>
+              <div style={{ 
+                padding: "14px 20px", 
+                borderBottom: "1px solid #111", 
+                fontFamily: "monospace", 
+                fontSize: 10, 
+                color: "#4ade80", 
+                letterSpacing: 2 
+              }}>
+                ENGINEERING DECISION
+              </div>
+              <div style={{ padding: "20px" }}>
+                <h4 style={{ 
+                  fontFamily: "monospace", 
+                  fontSize: 13, 
+                  color: "#f0f0f0", 
+                  marginBottom: 12 
+                }}>
+                  {project.engineeringNote.decision}
+                </h4>
+                <p style={{ 
+                  fontSize: 13, 
+                  color: "#555", 
+                  lineHeight: 1.8, 
+                  fontFamily: "monospace" 
+                }}>
+                  {project.engineeringNote.why}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Sidebar Metrics/Details (Col-span-1) */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+            {/* Tech stack list */}
+            <div>
+              <div style={{ fontFamily: "monospace", fontSize: 10, color: "#333", letterSpacing: 2, textTransform: "uppercase", marginBottom: 16 }}>
+                TECHNOLOGY STACK
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {project.stack.map(t => (
+                  <span key={t} style={{ 
+                    fontFamily: "monospace", 
+                    fontSize: 11, 
+                    background: "#080808", 
+                    border: "1px solid #111", 
+                    color: "#666", 
+                    padding: "4px 12px" 
+                  }}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Repository links */}
+            <div>
+              <div style={{ fontFamily: "monospace", fontSize: 10, color: "#333", letterSpacing: 2, textTransform: "uppercase", marginBottom: 16 }}>
+                REPOSITORIES
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                <a 
+                  href={project.github} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  style={S.quietLink}
+                  onMouseEnter={e => e.currentTarget.style.color = "#4ade80"}
+                  onMouseLeave={e => e.currentTarget.style.color = "#444"}
+                >
+                  frontend code ↗
+                </a>
+                {project.backend && (
+                  <a 
+                    href={project.backend} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    style={S.quietLink}
+                    onMouseEnter={e => e.currentTarget.style.color = "#a78bfa"}
+                    onMouseLeave={e => e.currentTarget.style.color = "#444"}
+                  >
+                    backend code ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+
         </div>
-      </div>
 
-      {/* Features */}
-      <div className="mt-6">
-        <h2 className="text-xl font-semibold text-orange-400">Features:</h2>
-        <ul className="list-disc ml-6 text-gray-400">
-          {project.features.map((feature, index) => (
-            <li key={index}>{feature}</li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Live Demo */}
-      <div className="mt-6">
-        <h2 className="text-xl font-semibold text-orange-400">Live Demo:</h2>
-        <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="text-green-400 hover:underline">
-          {project.liveLink}
-        </a>
-      </div>
-
-      {/* GitHub Repo */}
-      <div className="mt-6">
-        <h2 className="text-xl font-semibold text-orange-400">GitHub Repo:</h2>
-        <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-green-400 hover:underline">
-          {project.github}
-        </a>
-      </div>
-
-      {/* Challenges Faced */}
-      <div className="mt-6">
-        <h2 className="text-xl font-semibold text-orange-400">Challenges Faced:</h2>
-        <ul className="list-disc ml-6 text-gray-400">
-          {project.challenges.map((challenge, index) => (
-            <li key={index}>{challenge}</li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Potential Improvements */}
-      <div className="mt-6">
-        <h2 className="text-xl font-semibold text-orange-400">Potential Improvements:</h2>
-        <ul className="list-disc ml-6 text-gray-400">
-          {project.potentialImprovements.map((improvement, index) => (
-            <li key={index}>{improvement}</li>
-          ))}
-        </ul>
       </div>
     </div>
   );
-};
-
-export default ProjectDetails;
+}
