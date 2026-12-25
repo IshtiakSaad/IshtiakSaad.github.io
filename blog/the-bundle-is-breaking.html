@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Bundle Is Breaking: Why AI Forces Us to Rethink SWE Workflow From First Principles | Ishtiak Mahmud Saad</title><meta name="description" content="The most efficient way to run the loop today is the surest way to run out of people who can run it tomorrow."><link rel="canonical" href="https://ishtiaksaad.github.io/blog/the-bundle-is-breaking.html"><meta property="og:type" content="article"><meta property="og:title" content="The Bundle Is Breaking: Why AI Forces Us to Rethink SWE Workflow From First Principles | Ishtiak Mahmud Saad"><meta property="og:description" content="The most efficient way to run the loop today is the surest way to run out of people who can run it tomorrow."><meta property="og:url" content="https://ishtiaksaad.github.io/blog/the-bundle-is-breaking.html"><meta property="og:image" content="https://ishtiaksaad.github.io/assets/ishtiak-mahmud-saad.jpg"><meta name="twitter:card" content="summary"><meta property="article:published_time" content="2026-09-14"><link rel="icon" href="data:,"><link rel="preload" href="../assets/pagella-regular-f49c4647.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/pagella-bold-6cca0131.woff2" as="font" type="font/woff2" crossorigin><style>
+@font-face{font-family:"Pagella";font-display:swap;font-weight:400;font-style:normal;src:url(../assets/pagella-regular-f49c4647.woff2) format("woff2")}
+@font-face{font-family:"Pagella";font-display:swap;font-weight:700;font-style:normal;src:url(../assets/pagella-bold-6cca0131.woff2) format("woff2")}
+@font-face{font-family:"Pagella";font-display:swap;font-weight:400;font-style:italic;src:url(../assets/pagella-italic-8d3f332b.woff2) format("woff2")}
+
+:root{color-scheme:light;--ink:#1c2026;--soft:#59616d;--acc:#1f3a5f;--rule:#d9dee5}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}img{display:block}
+a{color:var(--acc);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 20px;background:#20242b;color:#fff;font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+.bar button{font:inherit;color:#fff;background:transparent;border:1px solid #6b7280;border-radius:4px;padding:5px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{background:#fff;color:#20242b;border-color:#fff}.bar span{color:#cfd4dc}
+.sketch{display:none;min-height:100vh;font:17.5px/1.6 Pagella,"Palatino Linotype",Palatino,Georgia,serif}.sketch.on{display:block}
+.page{max-width:868px;margin:0 auto;padding:52px 24px 96px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:32px}
+nav{display:flex;gap:20px;font-size:16px}
+h1{font-size:33px;line-height:1.2;color:var(--acc);font-weight:700}
+h2{font-size:22px;line-height:1.3;color:var(--acc);font-weight:700}
+h3{font-size:17.5px;line-height:1.45;font-weight:700}
+.t p+p,.intro p+p{margin-top:14px}
+.au{color:var(--soft);font-size:16px}.au b{color:var(--ink);font-weight:400}
+.links{line-height:1.75}.lk{font-size:16px}
+/* margin layouts */
+.row{display:grid;gap:0 44px}
+.right .row{grid-template-columns:minmax(0,1fr) 176px}
+.left .row{grid-template-columns:176px minmax(0,1fr)}
+.left .row .m{order:-1}
+.m{font:15px/1.5 SSans,"Segoe UI",sans-serif;color:var(--soft)}
+.m b{color:var(--ink);font-weight:400}.m img{width:176px;height:auto;border:1px solid var(--rule)}.m .links{margin-top:12px}
+.row .m{padding-top:3px}.row.top .m{padding-top:5px}
+.right h2,.left h2{margin:42px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
+.left h2{padding-left:220px}
+.row.s{margin-top:9px}h2+.row.s{margin-top:14px}.row.p{margin-top:26px}h2+.row.p{margin-top:16px}
+.row.p .t p{margin-top:3px}
+.row.top .seek{margin-top:20px}
+/* m2 type */
+#m2{background:#f7f9fb;--rule:#d5dce5;font-family:SSerif,Georgia,serif;font-size:17px}
+#m2 h1{font-size:38px;font-weight:600;letter-spacing:-.01em;line-height:1.12;margin-bottom:18px}#m2 h2,#m2 h3,#m2 strong{font-weight:600}
+#m2 .news b,#m2 .t b{font-weight:600}#m2 .role{font-size:19px;color:var(--soft);margin:5px 0 20px}#m2 .role+p{margin-top:0}
+#m2 .au{font:15px/1.5 SSans,"Segoe UI",sans-serif}#m2 .au b{font-weight:400}#m2 .lk{font:15px/1.5 SSans,"Segoe UI",sans-serif}
+/* m3 */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:44px}.side img{width:176px;height:auto;border:1px solid var(--rule)}.side .links{margin-top:12px;font-size:16px}
+.sec{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 34px;margin-top:34px;padding-top:20px;border-top:1px solid var(--rule)}
+.sec h2{font-size:18.5px;line-height:1.5}
+.dl li{display:flex;justify-content:space-between;gap:24px}.dl li+li{margin-top:7px}.dl span{color:var(--soft);white-space:nowrap}
+.pubs li+li{margin-top:24px}.pubs p{margin-top:3px}
+@media(max-width:680px){
+ .right .row,.left .row,.sec{grid-template-columns:minmax(0,1fr)}
+ .left h2{padding-left:0}
+ .row .m{order:-1;padding-top:0}.row.top .m{display:flex;gap:20px;align-items:center;margin-bottom:22px}
+ .m img,.side img{width:112px}.m .links,.side .links{margin:0}
+ .row.p .m br{display:none}.row.p .m b:after{content:", "}
+ .intro{grid-template-columns:minmax(0,1fr);gap:22px}.side{order:-1;display:flex;gap:20px;align-items:center}
+ .sec h2{margin-bottom:8px;font-size:21px}h1,#m2 h1{font-size:29px}
+ .dl li{flex-direction:column-reverse;gap:0}
+}
+#v2 .row{grid-template-columns:150px minmax(0,1fr);gap:0 34px}
+#v2 .m{font:16px/1.6 Pagella,"Palatino Linotype",Georgia,serif;padding-top:1px}
+#v2 .blk{margin-top:36px;padding-top:20px;border-top:1px solid var(--rule)}
+#v2 .blk>h2{padding-left:184px}
+#v2 .m .logo{border:0;height:auto;margin-top:3px}
+#v2 .m .logo[alt=ICLR]{width:122px}#v2 .m .logo[alt=NeurIPS]{width:126px}
+#v2 .cap{display:block;margin-top:7px;font-size:15px;line-height:1.4}
+#v2 .vn{color:var(--ink)}#v2 .note{padding-left:184px;color:var(--soft);font-size:16px;margin-top:2px}#v2 .row.md{margin-top:12px}#v2 .when{margin:0;color:var(--soft);font-size:15px;line-height:1.5}#v2 .row.p{margin-top:30px}#v2 h2+.row.p{margin-top:16px}
+#v2 .intro{grid-template-columns:150px minmax(0,1fr);gap:34px}#v2 .side{padding-top:5px}#v2 .side img{width:150px}
+@media(max-width:680px){#v2 .intro{grid-template-columns:minmax(0,1fr);gap:22px}#v2 .side img{width:112px}#v2 .row.p .m br{display:inline}#v2 .row.md .vn{color:var(--soft)}#v2 .row{grid-template-columns:minmax(0,1fr)}#v2 .blk>h2,#v2 .note{padding-left:0}
+#v2 .row.p .m{display:flex;align-items:center;gap:14px;margin-bottom:8px}#v2 .cap{margin:0}#v2 .m .logo{margin:0}#v2 .m .logo[alt=ICLR]{width:88px}#v2 .m .logo[alt=NeurIPS]{width:92px}}
+
+#v2 .row.o{margin-top:14px}#v2 h2+.row.o{margin-top:12px}#v2 .row.o p{margin:0}
+#v2 #media h2,#v2 #media .note{padding-left:0}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:16px}.ar{display:flex;align-items:center;gap:8px;flex:none}
+.ct{font-size:15px;color:var(--soft);margin-right:6px;font-variant-numeric:tabular-nums}
+.ar button{font:inherit;line-height:1;width:36px;height:36px;padding:0;border:1px solid var(--rule);border-radius:50%;background:#fff;color:#1f3a5f;cursor:pointer}
+.ar button:hover:not(:disabled){border-color:#1f3a5f}.ar button:disabled{color:#b4bcc7;cursor:default}
+.ar button:focus-visible,.slide:focus-visible{outline:2px solid #1f3a5f;outline-offset:3px}
+.slide{position:relative;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px;scrollbar-width:none}.slide::-webkit-scrollbar{display:none}
+.slide .card{flex:0 0 calc((100% - 52px)/3);min-width:0;scroll-snap-align:start}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;margin-top:18px}
+.pic{position:relative;display:block}
+.th{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--rule)}
+.lg{position:absolute;top:8px;left:8px;height:46px;width:auto;border:1px solid #fff;border-radius:4px;background:#fff}
+.card .out{margin-top:10px;font-size:15px;color:var(--soft)}.card .hl{font-size:16.5px;line-height:1.45;margin-top:2px}#v2 .card .when{margin-top:4px}
+@media(max-width:680px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.lg{top:6px;left:6px;height:36px}.slide{gap:16px}.slide .card{flex-basis:74%}.ar button{width:40px;height:40px}}
+
+.name{font-size:33px;line-height:1.2;font-weight:700}.name a{text-decoration:none}.name a:hover{text-decoration:underline}
+nav [aria-current]{color:var(--ink);text-decoration:none}
+.pt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#v2 .blk.first{margin-top:0;padding-top:0;border-top:0}
+#v2 #published .row.p+.row.p{margin-top:40px}
+.cov{font-size:16px;color:var(--soft)}
+details{margin-top:4px;font-size:16px}summary{cursor:pointer;color:var(--acc);width:max-content}
+summary:focus-visible,pre:focus-visible{outline:2px solid #1f3a5f;outline-offset:3px}
+pre{margin:8px 0 0;padding:12px 14px;background:#f5f7f9;border:1px solid var(--rule);font:13px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.page{max-width:1032px}/* content 984px: 20% wider than 820, his request 2026-12-25 */
+.ph{margin:0 0 30px;padding-left:184px}.ph h1{font-size:28px}.ph p{color:var(--soft);margin-top:2px}
+#v2 .blk .job{font-weight:700}#v2 .row.j{margin-top:22px}#v2 h2+.row.j{margin-top:12px}#v2 .row.j p{margin:0}#v2 .row.j p+p{margin-top:3px}
+.links a{display:inline-flex;align-items:center;gap:9px;text-decoration:none}.links a span{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}.links svg{flex:none}
+@media(max-width:680px){.ph{padding-left:0}nav{flex-wrap:wrap;gap:4px 18px}
+header.js h1,header.js .name{font-size:min(29px,7.3vw);white-space:nowrap}
+header.js{align-items:center;flex-wrap:nowrap;gap:0 12px;position:relative}.js .mb{display:flex}.js nav{display:none}
+.js.open nav{display:block;position:absolute;top:100%;left:0;right:0;z-index:9;background:#fff;border-bottom:1px solid var(--rule);box-shadow:0 14px 24px -14px rgba(28,32,38,.28)}
+.js nav a{display:block;padding:12px 0;font-size:18px;text-decoration:none}.js nav a+a{border-top:1px solid var(--rule)}.js nav a[aria-current]{font-weight:700}}
+.mb{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin:-6px -10px -6px 0;padding:0;border:0;background:none;color:var(--acc);cursor:pointer;flex:none}.mb .x,.open .mb .o{display:none}.open .mb .x{display:inline}
+/* glass header, borrowed from his old blog */
+html{scroll-padding-top:96px}html,body{overflow-x:clip}.page{padding-top:0}
+header,header.js{position:sticky;top:0;z-index:20;border:0;padding:24px 0 16px;margin-bottom:30px}
+header::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+@media(max-width:680px){header.js{padding:14px 0 10px}.js.open nav{margin:0 -24px;padding:0 24px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}html{scroll-padding-top:76px}}
+.post{padding-left:184px}.post p,.post ul,.post ol,.post blockquote,.post h2,.post h3,.post hr{margin-top:1em}.post>:first-child{margin-top:0}
+#v2 .post h2,.post h3{padding:0;margin-top:1.6em;font-size:20px}.post h3{font-size:18px}
+.post ul{list-style:disc;padding-left:1.2em}.post ol{list-style:decimal;padding-left:1.5em}.post li+li{margin-top:.35em}.post li p{margin-top:0}
+.post blockquote{border-left:2px solid var(--rule);padding-left:18px;color:var(--soft)}.post hr{border:0;border-top:1px solid var(--rule);margin-top:2em}
+.post img{max-width:100%;height:auto;margin:.4em 0}.post{overflow-wrap:break-word}.phd h1{line-height:1.3}.phd h1+p.st{font-style:italic;font-size:19px;line-height:1.5;margin-top:8px}.phd .meta{font-size:15px;margin-top:10px}.post .all{margin-top:2.4em}
+@media(max-width:680px){.post{padding-left:0}}
+</style></head><body><article class="sketch on" id="v2"><div class="page"><header><p class="name"><a href="../">Ishtiak Mahmud Saad</a></p><button class="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="o" d="M3 6.5h18M3 12h18M3 17.5h18"/><path class="x" d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button><nav id="nav"><a href="../research.html">Research</a><a href="../experience.html">Experience</a><a href="../beyond.html">Beyond research</a><a href="../blog.html">Blog</a><a href="../Ishtiak_Saad_CV.pdf">CV</a></nav><script>(()=>{const h=document.querySelector("header"),b=h.querySelector(".mb"),t=o=>{h.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};h.classList.add("js");b.onclick=()=>t(!h.classList.contains("open"));addEventListener("keydown",e=>{if(e.key=="Escape"&&h.classList.contains("open")){t(false);b.focus()}});document.addEventListener("click",e=>{if(!h.contains(e.target))t(false)})})()</script></header>
+<div class="ph phd"><h1>The Bundle Is Breaking: Why AI Forces Us to Rethink SWE Workflow From First Principles</h1><p class="st">The most efficient way to run the loop today is the surest way to run out of people who can run it tomorrow.</p><p class="meta">14 September 2026 · Tech · 17 min read</p></div><div class="post"><p><a href="img/the-bundle-is-breaking.webp"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1280" height="720" src="img/the-bundle-is-breaking.webp" alt="Diagram: how software work ran before AI and in the AI-assisted loop, which skills AI now supplies and which stay human, the automation trap, and the way out" /></a></p>
+<p>On the night of June 1, 2009, Air France Flight 447 fell out of a clear tropical sky into the Atlantic Ocean. There was nothing wrong with the airplane. The Airbus A330 was one of the most automated machines ever built, and for four hours it had flown itself flawlessly. Then a small sensor iced over, the autopilot did what it was designed to do in the face of bad data, handing control back to the humans, and the humans, startled awake into a situation they had almost never practiced, flew a perfectly good aircraft into the sea.</p>
+<p>Investigators later reached an unsettling conclusion. The pilots hadn't failed despite the automation. They had failed, in part, <em>because</em> of it. Years of letting the computer fly had quietly eroded the very skill they needed in the ninety seconds when the computer bowed out.</p>
+<p>Human-factors researchers have a name for this. In 1983, the psychologist Lisanne Bainbridge published a short paper called &quot;Ironies of Automation,&quot; and its central irony has held up for four decades: the more you automate a system, the more you degrade the human's ability to do the part you didn't automate. We hand the machine the routine work. But the routine work was how people stayed sharp enough to handle the hard work. Take it away, and you don't get a superhuman operator freed for higher things. You get a rusty one, waiting for the moment the machine gives up.</p>
+<p>I've been thinking about that paper a lot lately, because the software industry is about to run the largest uncontrolled experiment in the ironies of automation that any profession has ever attempted. And almost everyone is asking the wrong question about it.</p>
+<h2>The wrong question</h2>
+<p>The question echoing through engineering all-hands and board meetings is some version of: <em>Will AI replace junior developers?</em> or <em>&quot;AI is replacing junior developers. How will companies get senior developers in the future?&quot;</em></p>
+<p>It's the wrong question, and its wrongness is revealing. &quot;Junior,&quot; &quot;mid-level,&quot; and &quot;senior&quot; were never real categories of engineering. They were administrative bundles, packages of loosely related skills that happened to travel together in a particular labor market. For as long as we've had software teams, the bundling worked, because the skills inside each package tended to grow in lockstep. AI is now prying the packages apart. And once they come apart, arguing about the labels tells you nothing, rather it reveals how deeply we have confused a labor model with the nature of the work itself.</p>
+<blockquote>
+<p>The titles we're fighting over were never the thing. They were a convenient shorthand for the thing.</p>
+</blockquote>
+<p>There's a discipline that already knows how to think past labels, and engineers practice it every day. When a good architect designs a system, she doesn't start by asking &quot;should we use this database or that one?&quot; &quot;&quot;should we use <em>Redis</em> or <em>PostgreSQL</em>?&quot;</p>
+<p>That question is premature and, in a real sense, meaningless. She begins by asking what properties the system must exhibit: What are the latency requirements? What consistency guarantees does the domain demand? What is the read-to-write ratio? What must survive a node failure, and what can be reconstructed? Only after the required properties are specified does she map them onto technologies. A technology, after all, is just a bundle of properties with trade-offs attached. Knowing that is not trivia; it is the entire skill.</p>
+<p>Apply that move to people. Don't ask what a senior engineer <em>does</em>. Ask: what properties does a human organization need in order for an AI-assisted one to actually work? Then work backward, the way you would from a latency budget.</p>
+<h2>What the labels were hiding</h2>
+<p>When you decompose the old roles into their underlying capabilities and the titles dissolve into something more honest:</p>
+<ul>
+<li><strong>Implementation throughput</strong>, the capacity to turn a specification into working code.</li>
+<li><strong>Pattern correctness</strong>, getting known solutions right: the CRUD layer, the standard algorithm, the boilerplate.</li>
+<li><strong>Recall breadth</strong>, command of the APIs, syntax, and configuration options across many technologies.</li>
+<li><strong>Task decomposition</strong>, breaking a large requirement into executable units.</li>
+<li><strong>Trade-off judgment</strong>, matching a need to an approach while knowing what you're sacrificing.</li>
+<li><strong>Requirement elicitation</strong>, extracting the real need from a stakeholder who only half-understands it.</li>
+<li><strong>Verification</strong>, telling whether an output is correct, secure, and maintainable.</li>
+<li><strong>Accountability</strong>, owning the consequence when the system fails at 3 a.m.</li>
+</ul>
+<p>The titles we argue about were simply recurring combinations of these. A &quot;junior&quot; was mostly throughput and pattern correctness, supervised. A &quot;senior&quot; bundled trade-off judgment, decomposition, and accountability on top of an execution capacity earned years earlier. The bundles were stable because the properties were correlated: the person with deep trade-off judgment had almost always accumulated it by first supplying years of implementation throughput.</p>
+<p>That correlation is the load-bearing wall of the entire model. And it's precisely what AI knocks out.</p>
+<h2>What AI actually redistributes</h2>
+<p>Score a capable coding assistant against that list, honestly, one capability at a time.</p>
+<p>On implementation throughput, the agent is not merely competitive; it is superhuman. On pattern correctness for well-specified, precedented work, it is strong and getting stronger. On recall breadth it is not close; no human holds the API surface of a hundred libraries in working memory, and the agent effectively does. These three properties, the ones that constituted the wide base of the traditional organizational pyramid, the properties we hired most of our people to supply are precisely the ones that have been commoditized.</p>
+<p>Now score the agent on the rest. On trade-off judgment under genuine ambiguity, it is mediocre and, more dangerously, confidently wrong: prompt it toward using <em>Redis</em> as a primary datastore and it will often oblige, articulately. On requirement elicitation it is weak, because it cannot read the room, cannot feel a stakeholder's unspoken constraint, and has no stake in whether the elicited requirement was the right one. On verification it can assist but cannot be trusted as the final authority. On accountability it scores, structurally and permanently, zero.</p>
+<p>The pattern in that second list is worth naming precisely, because it looks like four separate weaknesses and is really one. Trade-off judgment, requirement elicitation, verification-as-final-authority, and accountability all require the same thing the machine cannot have: <strong>stakes.</strong> Each of them demands an agent that wants the outcome and will live with its consequences. You can improve a model's reasoning indefinitely and still not give it skin in the game, because skin in the game is a property of the social and legal world the agent operates in, not of the agent's cognition. This is the industry's single moat, and it is important to see that it is one moat wearing several hats, not four independent defenses.</p>
+<p>So the redistribution is stark. The property we most reliably hired for: &quot;writes code quickly and correctly&quot;, has fallen to the bottom of the scarcity hierarchy. The properties we treated as the senior premium have become the whole basis of human value. The bundle called &quot;junior&quot; has had its core value proposition automated. This is why the naive question, &quot;Will AI replace juniors?&quot; produces such incoherent debate. <strong>The category being defended no longer maps to a coherent set of scarce properties.</strong></p>
+<h2>The organization becomes a control system</h2>
+<p>Once implementation stops being the bottleneck, the shape of the work changes, and the most accurate metaphor is no longer a labor pool but a control system.</p>
+<p>In the old world, value moved through a chain of physical handoffs, each with its own artifact. A requirement became a ticket. The ticket got groomed, estimated, assigned. An engineer picked it up, wrote the code, opened a pull request, and waited for review comments to trickle in. A senior approved it, CI ran, it merged, it shipped, and somebody's pager would go off in a month if it was wrong. Every stage produced a document that proved the stage had happened: the ticket, the PR, the review thread, the postmortem. Implementation was the scarce, slow link in that chain, so the whole apparatus, the standups, the sprint boards, the review queues, existed to feed it and protect it.</p>
+<p>In the AI-assisted world, most of that chain collapses into one person's loop. The ticket still exists, but instead of being decomposed into a week of typing, it becomes a specification: what the endpoint must guarantee, what the failure mode looks like, what &quot;done&quot; means in terms someone can check. The engineer hands that spec to the agent, gets a PR back in minutes instead of days, and the job shifts entirely to the part that used to be a formality: reading the diff like it might be lying to her, running it against the case she already predicted, checking it against the requirement she actually understood before she ever typed a prompt. If it's wrong, she doesn't file a bug for someone else to pick up next sprint. She revises the spec and generates again, in the same sitting. Spec, generate, verify, correct: a loop that used to take a team two weeks now takes one person an afternoon, and the leverage isn't in how fast she can type. It's in how well she <em>runs</em> that loop, over and over, without letting a plausible-looking PR slide through unread.</p>
+<blockquote>
+<p>Programming skill hasn't become worthless. It's changed jobs, from producing the output to being able to judge it.</p>
+</blockquote>
+<p>This is why &quot;AI engineer&quot; can now mean two completely different people. One is a superb, fast coder who commands eight frameworks. The other can frame a fuzzy problem, specify what &quot;correct&quot; means, inspect a generated system for the architectural mistake buried in it, and own the result in production. In an AI-heavy shop, the second person has far more leverage while writing far less code.</p>
+<p>If we were drawing the org from scratch, we wouldn't draw a pyramid of juniors and seniors at all. We'd list the capabilities and ask, for each, where it should come from: a person, a machine, an automated system, or some blend. &quot;Developer&quot; would stop being the atom of the organization. Roles would become implementation details.</p>
+<p>That's a more powerful way to think. It's also dangerously tidy, because it hides two problems that only surface when you ask what happens to the loop <em>over time.</em> And this is where Flight 447 comes back.</p>
+<h2>The trap: judgment is a resource you can drain</h2>
+<p>The capability map treats each property as a socket into which any supplier can be plugged. Allocate execution to the agent; keep verification and judgment for humans. Clean, static, and wrong; because it ignores where human judgment comes from.</p>
+<p>Trade-off judgment, verification skill, and system understanding are not primary properties that a person simply possesses. They are <em>downstream products</em> of execution and failure. The apprenticeship was never really about producing cheap code. The code was a byproduct. The actual product was judgment, manufactured through repeated exposure to consequence.</p>
+<p>Now observe the trap. The static allocation says: send execution to the agent, because that is efficient. But execution and its attendant failures were the manufacturing process for the very judgment the humans are supposed to supply. Hand the machine the execution, and you have not merely automated a task, you have severed the supply line that produces your future verifiers and architects.</p>
+<p>This is Bainbridge's irony, dressed in new clothes. There is the fast loop everyone can see: specify, execute, verify, ship. Beneath it runs a slower loop that the fast one quietly drains: the act of struggling through execution and diagnosing failure is what regenerates the human capacity to specify and verify in the next period. The plant is not static. The actuator, human judgment depletes unless the workflow is deliberately designed to replenish it. The pilots of 447 were living in that gap. So, increasingly, are we.</p>
+<blockquote>
+<p>The most efficient way to run the loop today is the surest way to run out of people who can run it tomorrow.</p>
+</blockquote>
+<p>The consequence is genuinely counterintuitive. The organization that optimizes hardest, machine implements, human accepts, everyone ships, is the one starving its own judgment supply the fastest. It looks like peak productivity for a few quarters and then discovers it has no one left who can tell a sound architecture from a plausible-sounding one. It has been eating its seed corn and calling it a harvest.</p>
+<h2>The one thing the machine can never hold</h2>
+<p>The second piece of excess tidiness is the assumption that the human-held properties form a stable redoubt. They do not, with a single exception, and the exception is the key to the whole structure.</p>
+<p>Most of what we've assigned to humans is human <em>for now.</em> Machines already review other machines' code. They already draft specs from examples. The frontier between human and machine isn't a wall; it's a front line, and it's moving. Any framework that says &quot;these skills stay human&quot; without saying <em>why the line stops there</em> is describing a snapshot and mistaking it for bedrock. As of this morning (September 14th, 2026) rumors of <strong>Recursive Self-Improvement (RSI)</strong> at Google DeepMind is getting stronger and stronger.</p>
+<p>Accountability is different, and its difference is not a matter of capability at all. You cannot sue a model. You cannot fire it, jail it, or hold it responsible in any sense that a court, a regulator, a board, or a customer recognizes. There is no principal to punish. This is a property of the legal and social substrate in which software operates, and no amount of model progress touches it. It is the one fixed post.</p>
+<p>And it does something the framework needs: it anchors the moving front line. Accountability is not exercisable in a vacuum. A person who is &quot;responsible&quot; for an output she cannot evaluate is not accountable in any meaningful sense; she is merely the one who will be blamed. Genuine accountability therefore <em>requires</em> enough verification capacity and enough judgment to actually exercise responsibility over the output. So accountability silently drags a minimum threshold of the other, otherwise-automatable properties along with it, wherever the frontier happens to sit.</p>
+<p>This yields a more durable statement than &quot;these skills stay human.&quot; The invariant is this: <strong>the one property that structurally cannot leave humans forces a non-zero minimum of the properties that otherwise could.</strong> The floor beneath human work is not some capability the machine will never reach. It is the capability the accountable human is <em>required to retain</em> in order to remain accountable at all. That floor moves with the frontier, but it never reaches zero, because someone must always be able to answer for the system to the people it affects.</p>
+<h2>The Problem of Maintaining System Entropy</h2>
+<p>Put the two hidden problems together and the nature of the organizational challenge changes completely. It is not, as the tidy version suggested, the problem of efficiently allocating human judgment and machine execution. That framing is a snapshot, and it contains a depletion term it does not acknowledge.</p>
+<p>The real problem has two dynamic features. The setpoint drifts: the human-machine capability frontier moves over time, so the properties an organization must retain this year are not the ones it must retain next year. And the actuator depletes: human judgment is consumed by delegation and regenerated only by deliberate exposure to execution and failure. This is not an allocation problem. It is a stability-under-drift problem: which, fittingly, makes the control-system analogy more apt than the snapshot version ever used it.</p>
+<p>The design objective, stated properly, is this: <strong>ride a moving frontier while keeping the supply of human judgment above the minimum that accountability structurally requires, knowing that the most execution-efficient allocation actively drains that supply.</strong> The thing an organization must actually engineer, therefore, is not its org chart. It is its <em>regeneration mechanism</em>: how it continues to manufacture people who can verify and decide, once the process that used to manufacture them, grinding through implementation has been handed to the machine.</p>
+<p>This is also the correct reframing of the career panic. &quot;If every company wants experienced people, how does anyone become experienced?&quot; becomes: &quot;How does an organization deliberately manufacture the capabilities it needs, now that the old manufacturing process has been automated away?&quot; The apprenticeship is not dead. It has moved. It used to consist of executing under a senior's design. It now consists of forming a model, specifying it, letting the agent execute, inspecting the result, watching it fail, diagnosing the failure, and revising the model, all under a senior's critique.</p>
+<blockquote>
+<p>&quot;If every company wants experienced people, how does anyone become experienced?&quot;</p>
+</blockquote>
+<p>Run passively, with the human rubber-stamping the agent's output, this workflow teaches nothing and produces a person who can neither build nor verify. Run deliberately, with the human interrogating every decision the agent makes, it can be an <em>accelerant</em>: one can attempt ten system designs in the time it once took to hand-build one, and accumulate judgment faster than the old apprenticeship ever allowed. The variable that decides which outcome you get is not the tooling. It is whether the workflow was designed to regenerate judgment or merely to consume it.</p>
+<p><strong>The three questions to ask before you delegate.</strong> Automation degrades the skill you don't practice. If you want AI to make your engineers sharper instead of rustier, the workflow, not the tool, is what has to change. Three tests separate the two:</p>
+<p><strong>1. Did a human form a view before the machine did?</strong> If your engineer specifies the problem and predicts the shape of the answer <em>before</em> generating it, the machine is checking their judgment. If they prompt first and think later, it's replacing it.</p>
+<p><strong>2. Is the output inspected or accepted?</strong> Interrogating why the machine made a choice builds judgment. Rubber-stamping it builds a bottleneck who can't verify their own system.</p>
+<p><strong>3. Does anyone sit with the failures?</strong> Prompting a bug away teaches nothing. Diagnosing it, and revising your mental model, is the entire apprenticeship, compressed.</p>
+<h2>Three people every team will need, whatever you call them</h2>
+<p>None of this tells you what goes on the org chart, and that's deliberate. Name the role and you've built a new bundle, which is exactly what got the old model into trouble. But you can still describe the work without naming it.</p>
+<p>There's the person who writes the spec no agent could write alone. Not a ticket that says &quot;add rate limiting.&quot; A spec that says what counts as abuse versus a legitimate burst, and what the system does when it can't tell the difference. The thinking has to happen before the code exists, because the code will exist in minutes.</p>
+<p>There's the person whose whole job is catching the pull request that looks right and isn't. Every team already has someone who gets a bad feeling three lines into a diff, before they can say why. That instinct used to be a bonus on top of someone's real job. It's becoming the job itself.</p>
+<p>And there's the person who owns the pager, and therefore has to actually understand what's running, even though they didn't type most of it. Owning a system you built and owning a system an agent built for you are not the same exercise. An on-call engineer staring at a stack trace they can't explain is how you find out the difference at 3 a.m.</p>
+<p>Give these functions a decade and someone will name them. Naming them now would be premature, the same way naming &quot;senior&quot; was premature before anyone had watched what actually made someone good at it. What you can do today is notice these three functions already live inside your team, usually carried invisibly by whoever happened to be conscientious that week, and start treating them as work to staff and develop on purpose, not a personality trait you got lucky with.</p>
+<h2>What to actually do about it</h2>
+<p>For leaders, the implications cut against the short-term efficiency gradient, which is exactly why they're worth stating plainly.</p>
+<p><strong>Hire for judgment, not for output.</strong> The interview that asks a candidate to reproduce an algorithm from memory now tests the one thing the machine does best. Hand them a piece of AI-generated code with a subtle architectural mistake in it and ask them to find it, explain it, and name the trade-off. That tests what's still scarce.</p>
+<p><strong>Treat early-career hiring as supply chain, not charity.</strong> The company that stops developing newer engineers because &quot;the machine is cheaper than a junior&quot; is making, at the level of the firm, the same mistake the automation paradox describes at the level of the system. If every company demands experienced people and no company makes them, that's not an equilibrium. It's a slow-motion collapse that feels like thrift on the way down.</p>
+<p><strong>Design the workflow, not just the toolchain.</strong> Adopting AI is easy. Adopting it so it <em>regenerates</em> judgment instead of draining it takes deliberate friction: engineers forming a view before they delegate, inspecting instead of accepting, sitting with failures instead of prompting them away. That friction looks like waste on a quarterly dashboard. It's the maintenance cost of expertise, and skipping it is debt that compounds.</p>
+<p><strong>Put a name on accountability.</strong> Every system shipped with machine help still needs a human who can answer for it, and who retains enough understanding to make that answer real rather than ceremonial.</p>
+<p>Here's the paradigm shift in a sentence. We're moving from managing human labor to managing human judgment plus machine execution, and then discovering that judgment isn't a stock we can spend freely. It's a flow we have to keep replenishing, against an efficiency gradient that would happily drain it, anchored only by the one thing a machine will never take: responsibility for what happens next.</p>
+<p>The pilots of Flight 447 didn't lack talent. They lacked practice at the one thing that had been automated away, on the one night it came back. The uncomfortable truth for every organization now racing to hand its hardest thinking to a machine is that the skill you stop practicing is the skill you lose, and judgment, unlike code, is not something you can generate on demand.</p>
+<p>We spent a century learning to automate the work. The harder task, the one we've barely started, is learning to automate it without automating away the people who were supposed to grow from doing it.</p>
+<p class="all"><a href="../blog.html">All posts</a></p></div></div></article></body></html>
