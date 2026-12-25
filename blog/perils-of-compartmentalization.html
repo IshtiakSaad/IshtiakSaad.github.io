@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Downside of Keeping Everything Confidential: How Segway Turned A Disaster. | Ishtiak Mahmud Saad</title><meta name="description" content="How Segway’s secrecy-obsessed culture blocked feedback, created internal silos, and turned a revolutionary idea into a commercial failure"><link rel="canonical" href="https://ishtiaksaad.github.io/blog/perils-of-compartmentalization.html"><meta property="og:type" content="article"><meta property="og:title" content="Downside of Keeping Everything Confidential: How Segway Turned A Disaster. | Ishtiak Mahmud Saad"><meta property="og:description" content="How Segway’s secrecy-obsessed culture blocked feedback, created internal silos, and turned a revolutionary idea into a commercial failure"><meta property="og:url" content="https://ishtiaksaad.github.io/blog/perils-of-compartmentalization.html"><meta property="og:image" content="https://ishtiaksaad.github.io/assets/ishtiak-mahmud-saad.jpg"><meta name="twitter:card" content="summary"><meta property="article:published_time" content="2023-08-19"><link rel="icon" href="data:,"><link rel="preload" href="../assets/pagella-regular-f49c4647.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/pagella-bold-6cca0131.woff2" as="font" type="font/woff2" crossorigin><style>
+@font-face{font-family:"Pagella";font-display:swap;font-weight:400;font-style:normal;src:url(../assets/pagella-regular-f49c4647.woff2) format("woff2")}
+@font-face{font-family:"Pagella";font-display:swap;font-weight:700;font-style:normal;src:url(../assets/pagella-bold-6cca0131.woff2) format("woff2")}
+@font-face{font-family:"Pagella";font-display:swap;font-weight:400;font-style:italic;src:url(../assets/pagella-italic-8d3f332b.woff2) format("woff2")}
+
+:root{color-scheme:light;--ink:#1c2026;--soft:#59616d;--acc:#1f3a5f;--rule:#d9dee5}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}img{display:block}
+a{color:var(--acc);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 20px;background:#20242b;color:#fff;font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+.bar button{font:inherit;color:#fff;background:transparent;border:1px solid #6b7280;border-radius:4px;padding:5px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{background:#fff;color:#20242b;border-color:#fff}.bar span{color:#cfd4dc}
+.sketch{display:none;min-height:100vh;font:17.5px/1.6 Pagella,"Palatino Linotype",Palatino,Georgia,serif}.sketch.on{display:block}
+.page{max-width:868px;margin:0 auto;padding:52px 24px 96px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:32px}
+nav{display:flex;gap:20px;font-size:16px}
+h1{font-size:33px;line-height:1.2;color:var(--acc);font-weight:700}
+h2{font-size:22px;line-height:1.3;color:var(--acc);font-weight:700}
+h3{font-size:17.5px;line-height:1.45;font-weight:700}
+.t p+p,.intro p+p{margin-top:14px}
+.au{color:var(--soft);font-size:16px}.au b{color:var(--ink);font-weight:400}
+.links{line-height:1.75}.lk{font-size:16px}
+/* margin layouts */
+.row{display:grid;gap:0 44px}
+.right .row{grid-template-columns:minmax(0,1fr) 176px}
+.left .row{grid-template-columns:176px minmax(0,1fr)}
+.left .row .m{order:-1}
+.m{font:15px/1.5 SSans,"Segoe UI",sans-serif;color:var(--soft)}
+.m b{color:var(--ink);font-weight:400}.m img{width:176px;height:auto;border:1px solid var(--rule)}.m .links{margin-top:12px}
+.row .m{padding-top:3px}.row.top .m{padding-top:5px}
+.right h2,.left h2{margin:42px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
+.left h2{padding-left:220px}
+.row.s{margin-top:9px}h2+.row.s{margin-top:14px}.row.p{margin-top:26px}h2+.row.p{margin-top:16px}
+.row.p .t p{margin-top:3px}
+.row.top .seek{margin-top:20px}
+/* m2 type */
+#m2{background:#f7f9fb;--rule:#d5dce5;font-family:SSerif,Georgia,serif;font-size:17px}
+#m2 h1{font-size:38px;font-weight:600;letter-spacing:-.01em;line-height:1.12;margin-bottom:18px}#m2 h2,#m2 h3,#m2 strong{font-weight:600}
+#m2 .news b,#m2 .t b{font-weight:600}#m2 .role{font-size:19px;color:var(--soft);margin:5px 0 20px}#m2 .role+p{margin-top:0}
+#m2 .au{font:15px/1.5 SSans,"Segoe UI",sans-serif}#m2 .au b{font-weight:400}#m2 .lk{font:15px/1.5 SSans,"Segoe UI",sans-serif}
+/* m3 */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:44px}.side img{width:176px;height:auto;border:1px solid var(--rule)}.side .links{margin-top:12px;font-size:16px}
+.sec{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 34px;margin-top:34px;padding-top:20px;border-top:1px solid var(--rule)}
+.sec h2{font-size:18.5px;line-height:1.5}
+.dl li{display:flex;justify-content:space-between;gap:24px}.dl li+li{margin-top:7px}.dl span{color:var(--soft);white-space:nowrap}
+.pubs li+li{margin-top:24px}.pubs p{margin-top:3px}
+@media(max-width:680px){
+ .right .row,.left .row,.sec{grid-template-columns:minmax(0,1fr)}
+ .left h2{padding-left:0}
+ .row .m{order:-1;padding-top:0}.row.top .m{display:flex;gap:20px;align-items:center;margin-bottom:22px}
+ .m img,.side img{width:112px}.m .links,.side .links{margin:0}
+ .row.p .m br{display:none}.row.p .m b:after{content:", "}
+ .intro{grid-template-columns:minmax(0,1fr);gap:22px}.side{order:-1;display:flex;gap:20px;align-items:center}
+ .sec h2{margin-bottom:8px;font-size:21px}h1,#m2 h1{font-size:29px}
+ .dl li{flex-direction:column-reverse;gap:0}
+}
+#v2 .row{grid-template-columns:150px minmax(0,1fr);gap:0 34px}
+#v2 .m{font:16px/1.6 Pagella,"Palatino Linotype",Georgia,serif;padding-top:1px}
+#v2 .blk{margin-top:36px;padding-top:20px;border-top:1px solid var(--rule)}
+#v2 .blk>h2{padding-left:184px}
+#v2 .m .logo{border:0;height:auto;margin-top:3px}
+#v2 .m .logo[alt=ICLR]{width:122px}#v2 .m .logo[alt=NeurIPS]{width:126px}
+#v2 .cap{display:block;margin-top:7px;font-size:15px;line-height:1.4}
+#v2 .vn{color:var(--ink)}#v2 .note{padding-left:184px;color:var(--soft);font-size:16px;margin-top:2px}#v2 .row.md{margin-top:12px}#v2 .when{margin:0;color:var(--soft);font-size:15px;line-height:1.5}#v2 .row.p{margin-top:30px}#v2 h2+.row.p{margin-top:16px}
+#v2 .intro{grid-template-columns:150px minmax(0,1fr);gap:34px}#v2 .side{padding-top:5px}#v2 .side img{width:150px}
+@media(max-width:680px){#v2 .intro{grid-template-columns:minmax(0,1fr);gap:22px}#v2 .side img{width:112px}#v2 .row.p .m br{display:inline}#v2 .row.md .vn{color:var(--soft)}#v2 .row{grid-template-columns:minmax(0,1fr)}#v2 .blk>h2,#v2 .note{padding-left:0}
+#v2 .row.p .m{display:flex;align-items:center;gap:14px;margin-bottom:8px}#v2 .cap{margin:0}#v2 .m .logo{margin:0}#v2 .m .logo[alt=ICLR]{width:88px}#v2 .m .logo[alt=NeurIPS]{width:92px}}
+
+#v2 .row.o{margin-top:14px}#v2 h2+.row.o{margin-top:12px}#v2 .row.o p{margin:0}
+#v2 #media h2,#v2 #media .note{padding-left:0}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:16px}.ar{display:flex;align-items:center;gap:8px;flex:none}
+.ct{font-size:15px;color:var(--soft);margin-right:6px;font-variant-numeric:tabular-nums}
+.ar button{font:inherit;line-height:1;width:36px;height:36px;padding:0;border:1px solid var(--rule);border-radius:50%;background:#fff;color:#1f3a5f;cursor:pointer}
+.ar button:hover:not(:disabled){border-color:#1f3a5f}.ar button:disabled{color:#b4bcc7;cursor:default}
+.ar button:focus-visible,.slide:focus-visible{outline:2px solid #1f3a5f;outline-offset:3px}
+.slide{position:relative;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px;scrollbar-width:none}.slide::-webkit-scrollbar{display:none}
+.slide .card{flex:0 0 calc((100% - 52px)/3);min-width:0;scroll-snap-align:start}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;margin-top:18px}
+.pic{position:relative;display:block}
+.th{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--rule)}
+.lg{position:absolute;top:8px;left:8px;height:46px;width:auto;border:1px solid #fff;border-radius:4px;background:#fff}
+.card .out{margin-top:10px;font-size:15px;color:var(--soft)}.card .hl{font-size:16.5px;line-height:1.45;margin-top:2px}#v2 .card .when{margin-top:4px}
+@media(max-width:680px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.lg{top:6px;left:6px;height:36px}.slide{gap:16px}.slide .card{flex-basis:74%}.ar button{width:40px;height:40px}}
+
+.name{font-size:33px;line-height:1.2;font-weight:700}.name a{text-decoration:none}.name a:hover{text-decoration:underline}
+nav [aria-current]{color:var(--ink);text-decoration:none}
+.pt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#v2 .blk.first{margin-top:0;padding-top:0;border-top:0}
+#v2 #published .row.p+.row.p{margin-top:40px}
+.cov{font-size:16px;color:var(--soft)}
+details{margin-top:4px;font-size:16px}summary{cursor:pointer;color:var(--acc);width:max-content}
+summary:focus-visible,pre:focus-visible{outline:2px solid #1f3a5f;outline-offset:3px}
+pre{margin:8px 0 0;padding:12px 14px;background:#f5f7f9;border:1px solid var(--rule);font:13px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.ph{margin:0 0 30px;padding-left:184px}.ph h1{font-size:28px}.ph p{color:var(--soft);margin-top:2px}
+#v2 .blk .job{font-weight:700}#v2 .row.j{margin-top:22px}#v2 h2+.row.j{margin-top:12px}#v2 .row.j p{margin:0}#v2 .row.j p+p{margin-top:3px}
+.links a{display:inline-flex;align-items:center;gap:9px;text-decoration:none}.links a span{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}.links svg{flex:none}
+.few{list-style:disc;padding-left:1.1em}.few li+li{margin-top:6px}
+@media(max-width:680px){.ph{padding-left:0}nav{flex-wrap:wrap;gap:4px 18px}}
+.post{padding-left:184px}.post p,.post ul,.post ol,.post blockquote,.post h2,.post h3,.post hr{margin-top:1em}.post>:first-child{margin-top:0}
+#v2 .post h2,.post h3{padding:0;margin-top:1.6em;font-size:20px}.post h3{font-size:18px}
+.post ul{list-style:disc;padding-left:1.2em}.post ol{list-style:decimal;padding-left:1.5em}.post li+li{margin-top:.35em}.post li p{margin-top:0}
+.post blockquote{border-left:2px solid var(--rule);padding-left:18px;color:var(--soft)}.post hr{border:0;border-top:1px solid var(--rule);margin-top:2em}
+.post img{max-width:100%;height:auto;margin:.4em 0}.post{overflow-wrap:break-word}.phd h1{line-height:1.3}.post .all{margin-top:2.4em}
+@media(max-width:680px){.post{padding-left:0}}
+</style></head><body><article class="sketch on" id="v2"><div class="page"><header><p class="name"><a href="../">Ishtiak Mahmud Saad</a></p><nav><a href="../research.html">Research</a><a href="../experience.html">Experience</a><a href="../beyond.html">Beyond research</a><a href="../blog.html">Blog</a><a href="../Ishtiak_Saad_CV.pdf">CV</a></nav></header>
+<div class="ph phd"><h1>Downside of Keeping Everything Confidential: How Segway Turned A Disaster.</h1><p>19 Aug 2023, Economics</p></div><div class="post"><p>Before Elon Musk, around the time of the birth of Tesla Motors, there was another guy holding the title “modern day Edison”. A tech whiz often called the Batman of Silicon Valley. Among hundreds of his patents, his portable dialysis machine became the medical product of the year, iBOT or a wheelchair that can climb up stairs, a revolutionary prosthetic arm, solar-powered Stirling engine, and a portable drug infusion pump AutoSyringe, which resulted in more precise medication schedule and reduced the time patients spent on hospitals. The success of iBOT struck a lightbulb in the inventor, Dean Kamen’s head. What if there was a small, lightweight and compact personal transporter that could balance on its own? Think about it…it’s like standing on a carpet like Aladdin that takes you where ever you wanna go. He hired a bunch of talented engineers and built a prototype of Segway and predicated it would “be to car what the car was to the horse and buggy”. In other words, reshape the entire urban transportation system.</p>
+<p>Moved by the the prototype Steve Jobs said, this invention would be as influential as the personal computer. John Doerr invested $80 million in Segway, and predicted it would be the fastest company to reach $1 billion and projected it would reach 1 million units per year in sales within a year. But the reason I brought this up is because Segway, in it’s lifetime only managed to sell only about 140,000 units. Boom! One of the biggest technological disasters of the 21st century. Doerr wasn’t another new guy on the block with a lot of money. He became a legend in the valley after successfully betting on Google. What went wrong?</p>
+<p>No doubt, Dean Kamen is a genius. But there were lots of questions where Segway failed to live up to. Who specifically am I targeting with this product? Is it a technology push to the market? Is the price too high for everyday people? If someone goes out to get groceries, where would he put his bags? Is there any safely concerns? These are just a few but the real question is Why? How could these errors persisted to the production line? Nobody saw those things? No even the genius Dean Kamen? No. Nobody saw those things. Because there wasn’t anybody to see those things.</p>
+<p>When the lightbulb struck in Kamen’s head, he immediately hired a bunch of top engineers he knew from his previous projects and closed the door for the rest of the world. Meaning, close the door to any kind of feedback. He maintained strict secrecy rules and the culture of need-to-know-basis was at its golden age. Only if you directly work on the development of Segway or a potential investor, then you get to see what’s happening behind the curtain.</p>
+<p>It isn’t just product failure that comes with the package of keeping everything confidential. It inevitably creates silos within your organization. Giving access to information that some department directly need will ensure military graded security but also creates a culture of mistrust. I only know what was assigned to me and no idea what my buddy James from electrical is up to even though we’re on the same project. And If everything happens in isolation then the question arises from my side, what am I contributing to? Not even CIA has this level of security. You can talk about stuffs with your peers.</p>
+<p>Justin berg at Stanford spent quiet some time investigating this. Why do we fail to predict the success of novel ideas? What he found out was that it’s not the audience’s approval or the investor’s orgasm that matter. What matter is your peer evaluating your work. When artist evaluate one another’s acts, they’re twice as accurate as the managers or audience because there’s no risk-aversion attached to their judgments. Ever wondered why every shirt looks perfect once you bought the one you kinda like? Yeah, it’s just that. Buying a shirt already gives you enough distance to objectively grade another shirt on display. Now stamp everything as Top-Secret, there’s no way you’re open to critical feedbacks.</p>
+<p>I love Toyota as an example. Their way wasn’t about efficiency, but finding better away of doing things which ultimately led to a continuous cycle of efficiency. You might recognize it as Kaizen but it’s actually called the Toyota Production System. What Toyota would do is, take people from one team and drop them into a team he knows nothing about. You mix people up, blend different teams to solve problems and somebody will point a view that nobody on that original team could ever come up with. If you send a guy from your design team to business team at your organization, that design team guy will point to something that biz guys never thought of and it’s not because he’s smart but because he brought in a new perspective. And if your response to that is “No, because…” rather than “Yes, if…” you have a rough ride ahead.</p>
+<p>When US companies started employing this in the 90s, they began calling it ‘Lean’. Boy, are these folks the masters of butchering everything! Toyota isn’t the result of keeping everything confidential. It resulted from people of different mindset and department shuffling along, and making room for them to project their ideas and actually taking them seriously. No US companies ever successfully executed the Lean model. Because none of us are smart enough or even strong to navigate or lead everything by ourselves.</p>
+<p>With 400+ patents up until that point, Kamen did develop his own kiss-the-frog-till-you-find-the-prince technique. “He encouraged his engineers to try out many variations to increase their chances of stumbling on the right one.” writes the famous organizational psychologist and a professor at Wharton, Adam Grant in Originals, “But he settled on the Segway before considering other ideas for solving transportation problems…” Engineers iterated over lots of ideas but didn’t have enough critical input to make the right choices.</p>
+<p>It doesn’t mean we should make everything open-source. Nature doesn’t align with that either. That’s how God intended to structure our reality. Some stuffs we humans can perceive and the rest of the creations He kept hidden and those, too, to serve our needs. Business ecosystems are organized in all level of complexity. Stuff is messy. Keeping your development groups in isolation <em>is</em> necessary but that has to be within the goldilocks region.</p>
+<p class="all"><a href="../blog.html">All posts</a></p></div></div></article></body></html>
