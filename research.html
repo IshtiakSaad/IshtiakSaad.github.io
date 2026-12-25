@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Research, Ishtiak Mahmud Saad</title><link rel="icon" href="data:,"><link rel="preload" href="assets/pagella-regular-a368f105.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/pagella-bold-c281d26e.woff2" as="font" type="font/woff2" crossorigin><style>
+@font-face{font-family:"Pagella";font-display:swap;font-weight:400;font-style:normal;src:url(assets/pagella-regular-a368f105.woff2) format("woff2")}
+@font-face{font-family:"Pagella";font-display:swap;font-weight:700;font-style:normal;src:url(assets/pagella-bold-c281d26e.woff2) format("woff2")}
+@font-face{font-family:"Pagella";font-display:swap;font-weight:400;font-style:italic;src:url(assets/pagella-italic-02eb151e.woff2) format("woff2")}
+
+:root{color-scheme:light;--ink:#1c2026;--soft:#59616d;--acc:#1f3a5f;--rule:#d9dee5}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}img{display:block}
+a{color:var(--acc);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 20px;background:#20242b;color:#fff;font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+.bar button{font:inherit;color:#fff;background:transparent;border:1px solid #6b7280;border-radius:4px;padding:5px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{background:#fff;color:#20242b;border-color:#fff}.bar span{color:#cfd4dc}
+.sketch{display:none;min-height:100vh;font:17.5px/1.6 Pagella,"Palatino Linotype",Palatino,Georgia,serif}.sketch.on{display:block}
+.page{max-width:868px;margin:0 auto;padding:52px 24px 96px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:32px}
+nav{display:flex;gap:20px;font-size:16px}
+h1{font-size:33px;line-height:1.2;color:var(--acc);font-weight:700}
+h2{font-size:22px;line-height:1.3;color:var(--acc);font-weight:700}
+h3{font-size:17.5px;line-height:1.45;font-weight:700}
+.t p+p,.intro p+p{margin-top:14px}
+.au{color:var(--soft);font-size:16px}.au b{color:var(--ink);font-weight:400}
+.links{line-height:1.75}.lk{font-size:16px}
+/* margin layouts */
+.row{display:grid;gap:0 44px}
+.right .row{grid-template-columns:minmax(0,1fr) 176px}
+.left .row{grid-template-columns:176px minmax(0,1fr)}
+.left .row .m{order:-1}
+.m{font:15px/1.5 SSans,"Segoe UI",sans-serif;color:var(--soft)}
+.m b{color:var(--ink);font-weight:400}.m img{width:176px;height:auto;border:1px solid var(--rule)}.m .links{margin-top:12px}
+.row .m{padding-top:3px}.row.top .m{padding-top:5px}
+.right h2,.left h2{margin:42px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
+.left h2{padding-left:220px}
+.row.s{margin-top:9px}h2+.row.s{margin-top:14px}.row.p{margin-top:26px}h2+.row.p{margin-top:16px}
+.row.p .t p{margin-top:3px}
+.row.top .seek{margin-top:20px}
+/* m2 type */
+#m2{background:#f7f9fb;--rule:#d5dce5;font-family:SSerif,Georgia,serif;font-size:17px}
+#m2 h1{font-size:38px;font-weight:600;letter-spacing:-.01em;line-height:1.12;margin-bottom:18px}#m2 h2,#m2 h3,#m2 strong{font-weight:600}
+#m2 .news b,#m2 .t b{font-weight:600}#m2 .role{font-size:19px;color:var(--soft);margin:5px 0 20px}#m2 .role+p{margin-top:0}
+#m2 .au{font:15px/1.5 SSans,"Segoe UI",sans-serif}#m2 .au b{font-weight:400}#m2 .lk{font:15px/1.5 SSans,"Segoe UI",sans-serif}
+/* m3 */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:44px}.side img{width:176px;height:auto;border:1px solid var(--rule)}.side .links{margin-top:12px;font-size:16px}
+.sec{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 34px;margin-top:34px;padding-top:20px;border-top:1px solid var(--rule)}
+.sec h2{font-size:18.5px;line-height:1.5}
+.dl li{display:flex;justify-content:space-between;gap:24px}.dl li+li{margin-top:7px}.dl span{color:var(--soft);white-space:nowrap}
+.pubs li+li{margin-top:24px}.pubs p{margin-top:3px}
+@media(max-width:680px){
+ .right .row,.left .row,.sec{grid-template-columns:minmax(0,1fr)}
+ .left h2{padding-left:0}
+ .row .m{order:-1;padding-top:0}.row.top .m{display:flex;gap:20px;align-items:center;margin-bottom:22px}
+ .m img,.side img{width:112px}.m .links,.side .links{margin:0}
+ .row.p .m br{display:none}.row.p .m b:after{content:", "}
+ .intro{grid-template-columns:minmax(0,1fr);gap:22px}.side{order:-1;display:flex;gap:20px;align-items:center}
+ .sec h2{margin-bottom:8px;font-size:21px}h1,#m2 h1{font-size:29px}
+ .dl li{flex-direction:column-reverse;gap:0}
+}
+#v2 .row{grid-template-columns:150px minmax(0,1fr);gap:0 34px}
+#v2 .m{font:16px/1.6 Pagella,"Palatino Linotype",Georgia,serif;padding-top:1px}
+#v2 .blk{margin-top:36px;padding-top:20px;border-top:1px solid var(--rule)}
+#v2 .blk>h2{padding-left:184px}
+#v2 .m .logo{border:0;height:auto;margin-top:3px}
+#v2 .m .logo[alt=ICLR]{width:122px}#v2 .m .logo[alt=NeurIPS]{width:126px}
+#v2 .cap{display:block;margin-top:7px;font-size:15px;line-height:1.4}
+#v2 .vn{color:var(--ink)}#v2 .note{padding-left:184px;color:var(--soft);font-size:16px;margin-top:2px}#v2 .row.md{margin-top:12px}#v2 .when{margin:0;color:var(--soft);font-size:15px;line-height:1.5}#v2 .row.p{margin-top:30px}#v2 h2+.row.p{margin-top:16px}
+#v2 .intro{grid-template-columns:150px minmax(0,1fr);gap:34px}#v2 .side{padding-top:5px}#v2 .side img{width:150px}
+@media(max-width:680px){#v2 .intro{grid-template-columns:minmax(0,1fr);gap:22px}#v2 .side img{width:112px}#v2 .row.p .m br{display:inline}#v2 .row.md .vn{color:var(--soft)}#v2 .row{grid-template-columns:minmax(0,1fr)}#v2 .blk>h2,#v2 .note{padding-left:0}
+#v2 .row.p .m{display:flex;align-items:center;gap:14px;margin-bottom:8px}#v2 .cap{margin:0}#v2 .m .logo{margin:0}#v2 .m .logo[alt=ICLR]{width:88px}#v2 .m .logo[alt=NeurIPS]{width:92px}}
+
+#v2 .row.o{margin-top:14px}#v2 h2+.row.o{margin-top:12px}#v2 .row.o p{margin:0}
+#v2 #media h2,#v2 #media .note{padding-left:0}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:16px}.ar{display:flex;align-items:center;gap:8px;flex:none}
+.ct{font-size:15px;color:var(--soft);margin-right:6px;font-variant-numeric:tabular-nums}
+.ar button{font:inherit;line-height:1;width:36px;height:36px;padding:0;border:1px solid var(--rule);border-radius:50%;background:#fff;color:#1f3a5f;cursor:pointer}
+.ar button:hover:not(:disabled){border-color:#1f3a5f}.ar button:disabled{color:#b4bcc7;cursor:default}
+.ar button:focus-visible,.slide:focus-visible{outline:2px solid #1f3a5f;outline-offset:3px}
+.slide{position:relative;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px;scrollbar-width:none}.slide::-webkit-scrollbar{display:none}
+.slide .card{flex:0 0 calc((100% - 52px)/3);min-width:0;scroll-snap-align:start}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;margin-top:18px}
+.pic{position:relative;display:block}
+.th{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--rule)}
+.lg{position:absolute;top:8px;left:8px;height:46px;width:auto;border:1px solid #fff;border-radius:4px;background:#fff}
+.card .out{margin-top:10px;font-size:15px;color:var(--soft)}.card .hl{font-size:16.5px;line-height:1.45;margin-top:2px}#v2 .card .when{margin-top:4px}
+@media(max-width:680px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.lg{top:6px;left:6px;height:36px}.slide{gap:16px}.slide .card{flex-basis:74%}.ar button{width:40px;height:40px}}
+
+.name{font-size:33px;line-height:1.2;font-weight:700}.name a{text-decoration:none}.name a:hover{text-decoration:underline}
+nav [aria-current]{color:var(--ink);text-decoration:none}
+.pt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#v2 .blk.first{margin-top:0;padding-top:0;border-top:0}
+#v2 #published .row.p+.row.p{margin-top:40px}
+.cov{font-size:16px;color:var(--soft)}
+details{margin-top:4px;font-size:16px}summary{cursor:pointer;color:var(--acc);width:max-content}
+summary:focus-visible,pre:focus-visible{outline:2px solid #1f3a5f;outline-offset:3px}
+pre{margin:8px 0 0;padding:12px 14px;background:#f5f7f9;border:1px solid var(--rule);font:13px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.ph{margin:0 0 30px;padding-left:184px}.ph h1{font-size:28px}.ph p{color:var(--soft);margin-top:2px}
+#v2 .blk .job{font-weight:700}#v2 .row.j{margin-top:22px}#v2 h2+.row.j{margin-top:12px}#v2 .row.j p{margin:0}#v2 .row.j p+p{margin-top:3px}
+.links a{display:inline-flex;align-items:center;gap:9px;text-decoration:none}.links a span{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}.links svg{flex:none}
+.few{list-style:disc;padding-left:1.1em}.few li+li{margin-top:6px}
+@media(max-width:680px){.ph{padding-left:0}nav{flex-wrap:wrap;gap:4px 18px}}
+</style></head><body><article class="sketch on" id="v2"><div class="page"><header><p class="name"><a href="index.html">Ishtiak Mahmud Saad</a></p><nav><a href="research.html" aria-current=page>Research</a><a href="experience.html">Experience</a><a href="beyond.html">Beyond research</a><a href="Ishtiak_Saad_CV.pdf">CV</a></nav></header>
+<div class="ph"><h1>Research</h1><p>What I am interested in, what I have published and what I am working on now.</p></div>
+<section class="blk first" id="interests"><h2>Interests</h2><div class="row s"><div class="m"></div><div class="t"><p>LLM agents come first: how teams of agents communicate and decide, how agents use tools and recover from a failed step, and how they could learn from experience and improve themselves. Beyond agents, I am interested in basic visual skills, such as seeing small details, judging position and counting, and in how rewards shape the way a model reasons.</p></div></div></section>
+<section class="blk" id="published"><h2>Publications</h2><div class="row p"><div class="m"><img class="logo" src="assets/iclr-2c675ae0.svg" alt="ICLR" width="112" height="34" loading="lazy" decoding="async"><span class="cap"><span class="vn">ICLR 2027</span><br>Main track</span></div><div class="t"><h3>FULCRUM: Option-Contrastive Frame Selection for Long-Video Understanding</h3><p class="au"><b>Ishtiak Mahmud Saad</b>, Md. Noman Biswas Sibly, Mominul Islam, Mahir Afser Pavel, Naima Tasnim</p><p>Chooses the frames that best separate the answer options. With it, a 7B model outperforms a 72B model that uses a strong earlier selector. On two long-video benchmarks it is the most accurate of eleven methods in all 16 settings. With eight frames, it raises a 7B model on LongVideoBench from 44.2% to 62.5%. It needs no training.</p><p class="lk"><a href="https://openreview.net/forum?id=gSPRBHuGCc">OpenReview</a></p><p class="cov">In the media: <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02QNCxVpdTGxVbQFhGMKGmwoPEAaXKbh138Qd7D5tMrMp3tEqimPcozFYVWTNy9AkFl&amp;id=61566591803412">Beyond Stories</a>, <a href="https://www.facebook.com/btv.gov.bd/posts/pfbid06n5PBvYponDV5Kmdx4qBLAFZjoLa9ExoXjX1RXPB5YZiM96eC1pvyuUhFVQD8y3Ml">Bangladesh Television</a>, <a href="https://rtvonline.com/education/campus/422759">RTV</a>, <a href="https://www.facebook.com/RUETOfficial/posts/pfbid0zXprPgqKp9X2BDUffnXYKbpnSHC7maa6qfPhjxxYJWsxubrudVA8noaQ7fUc4yLBl">RUET</a>, <a href="https://www.facebook.com/TheDailyRUET/posts/pfbid0x3n4UNLbJ32minMadXXjtkXtrAj8iHAsqxS87t1vFgGH6oTe38K4aMMhaD42QWAml">The Daily RUET</a>, <a href="https://www.facebook.com/RUETReportersUnity/posts/pfbid02x1oz7VrV9fKCkF6K6M1ZifvAZhGnCZeru1fRYb19Ss7uBxbM8BbpU6ZKhTiBaf22l">RUET Reporters Unity</a></p><details><summary>BibTeX</summary><pre tabindex="0">@inproceedings{saad2027fulcrum,
+  title     = {FULCRUM: Option-Contrastive Frame Selection for Long-Video Understanding},
+  author    = {Saad, Ishtiak Mahmud and Sibly, Md. Noman Biswas and Islam, Mominul and Pavel, Mahir Afser and Tasnim, Naima},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=gSPRBHuGCc}
+}</pre></details></div></div><div class="row p"><div class="m"><img class="logo" src="assets/neurips-a45ffb2d.svg" alt="NeurIPS" width="94" height="42" loading="lazy" decoding="async"><span class="cap"><span class="vn">NeurIPS 2026</span><br>Main track</span></div><div class="t"><h3>SEISMOS: A Statistical Signal Detection Framework for Semantic Chunking</h3><p class="au"><b>Ishtiak Mahmud Saad</b>, Mominul Islam, Shahriyar Zaman Ridoy, Md Manjurul Ahsan, Azmine Toushik Wasi</p><p>Splits a document only where sentence similarity drops by a statistically significant amount. It needs no LLM calls, and one threshold works across corpora. On five retrieval benchmarks it improves on fixed-length, recursive and production semantic chunkers with a single configuration. In end-to-end retrieval-augmented generation, it gives more faithful answers at 15 to 23 times lower preprocessing cost than production semantic chunkers.</p><p class="lk"><a href="https://arxiv.org/abs/2612.17483">arXiv</a> · <a href="https://openreview.net/forum?id=MiRf0wVbnB">OpenReview</a> · <a href="https://seismos-sc.github.io/">Project</a> · <a href="https://github.com/SEISMOS-sc/SEISMOS-sc">Code</a></p><p class="cov">In the media: <a href="https://www.facebook.com/shortstoriessbd/posts/pfbid02ZFng9rNZwqjQV7pNt21hCdaMsQF2xBjsGFgAWjerrhPzSQkuYbC93gydYWQS8hHal">Short Stories</a>, <a href="https://www.facebook.com/TheDailyRUET/posts/pfbid037JSC74CwsTSk3fxJUakEFfjtpyB6u7PHjKAoW6uLUDMqC8GopNvPo3CVky7jSwmGl">The Daily RUET</a></p><details><summary>BibTeX</summary><pre tabindex="0">@inproceedings{saad2026seismos,
+  title     = {SEISMOS: A Statistical Signal Detection Framework for Semantic Chunking},
+  author    = {Saad, Ishtiak Mahmud and Islam, Mominul and Ridoy, Shahriyar Zaman and Ahsan, Md Manjurul and Wasi, Azmine Toushik},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=MiRf0wVbnB}
+}</pre></details></div></div><div class="row p"><div class="m"><img class="logo" src="assets/neurips-a45ffb2d.svg" alt="NeurIPS" width="94" height="42" loading="lazy" decoding="async"><span class="cap"><span class="vn">NeurIPS 2026</span><br>Trust-AI-Eval workshop</span></div><div class="t"><h3>Architecture-Induced Rank Reversal in Out-of-Distribution Detection</h3><p class="au">Mustakim Ahmed Hasan, <b>Ishtiak Mahmud Saad</b>, Mominul Islam</p><p>Changing the backbone can reverse which detector looks best. Changing the seed or training setup does not. Across six detectors, four architecture families and seven benchmarks, one detector falls from first place to last when the backbone changes. Across 27 comparisons of seeds and training setups, the ranking stays the same.</p><p class="lk"><a href="https://openreview.net/forum?id=FPywdDJNDu">OpenReview</a></p><details><summary>BibTeX</summary><pre tabindex="0">@inproceedings{hasan2026rank,
+  title     = {Architecture-Induced Rank Reversal in Out-of-Distribution Detection},
+  author    = {Hasan, Mustakim Ahmed and Saad, Ishtiak Mahmud and Islam, Mominul},
+  booktitle = {NeurIPS 2026 Workshop on Trust-AI-Eval},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=FPywdDJNDu}
+}</pre></details></div></div></section>
+<section class="blk" id="ongoing"><h2>Ongoing work</h2><div class="row o"><div class="m">ELITE Research Lab</div><div class="t"><p>Uncertainty in teams of LLM agents</p><p class="when">With Meftahul Jannati Anonna, Shakila Alam Aishy and Md Kishor Morol</p></div></div><div class="row o"><div class="m">ELITE Research Lab</div><div class="t"><p>What really causes memory failures in LLM agents, tested by repairing the fault and running the agent again</p><p class="when">With Lamia Tasnim Khan and Md Kishor Morol</p></div></div><div class="row o"><div class="m">ELITE Research Lab</div><div class="t"><p>Exact worst-case analysis of gradient descent with backtracking line search</p><p class="when">With Md Sefat and Md Kishor Morol</p></div></div><div class="row o"><div class="m">AIR Lab</div><div class="t"><p>Quantum algorithms that count the cost of every measurement</p><p class="when">With Tanvir Islam, Mominul Islam and Jiyuan Wang</p></div></div><div class="row o"><div class="m">Computational Social Science Lab</div><div class="t"><p>How one chess champion shapes a country’s supply of elite talent</p><p class="when">With Nur Ahmed</p></div></div></section></div></article></body></html>
