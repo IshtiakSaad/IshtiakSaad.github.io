@@ -97,13 +97,17 @@ pre{margin:8px 0 0;padding:12px 14px;background:#f5f7f9;border:1px solid var(--r
 .ph{margin:0 0 30px;padding-left:184px}.ph h1{font-size:28px}.ph p{color:var(--soft);margin-top:2px}
 #v2 .blk .job{font-weight:700}#v2 .row.j{margin-top:22px}#v2 h2+.row.j{margin-top:12px}#v2 .row.j p{margin:0}#v2 .row.j p+p{margin-top:3px}
 .links a{display:inline-flex;align-items:center;gap:9px;text-decoration:none}.links a span{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}.links svg{flex:none}
-.few{list-style:disc;padding-left:1.1em}.few li+li{margin-top:6px}
 @media(max-width:680px){.ph{padding-left:0}nav{flex-wrap:wrap;gap:4px 18px}
 header.js h1,header.js .name{font-size:min(29px,7.3vw);white-space:nowrap}
 header.js{align-items:center;flex-wrap:nowrap;gap:0 12px;position:relative}.js .mb{display:flex}.js nav{display:none}
 .js.open nav{display:block;position:absolute;top:100%;left:0;right:0;z-index:9;background:#fff;border-bottom:1px solid var(--rule);box-shadow:0 14px 24px -14px rgba(28,32,38,.28)}
 .js nav a{display:block;padding:12px 0;font-size:18px;text-decoration:none}.js nav a+a{border-top:1px solid var(--rule)}.js nav a[aria-current]{font-weight:700}}
 .mb{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin:-6px -10px -6px 0;padding:0;border:0;background:none;color:var(--acc);cursor:pointer;flex:none}.mb .x,.open .mb .o{display:none}.open .mb .x{display:inline}
+/* glass header, borrowed from his old blog */
+html{scroll-padding-top:96px}html,body{overflow-x:clip}.page{padding-top:0}
+header,header.js{position:sticky;top:0;z-index:20;border:0;padding:24px 0 16px;margin-bottom:30px}
+header::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+@media(max-width:680px){header.js{padding:14px 0 10px}.js.open nav{margin:0 -24px;padding:0 24px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}html{scroll-padding-top:76px}}
 .post{padding-left:184px}.post p,.post ul,.post ol,.post blockquote,.post h2,.post h3,.post hr{margin-top:1em}.post>:first-child{margin-top:0}
 #v2 .post h2,.post h3{padding:0;margin-top:1.6em;font-size:20px}.post h3{font-size:18px}
 .post ul{list-style:disc;padding-left:1.2em}.post ol{list-style:decimal;padding-left:1.5em}.post li+li{margin-top:.35em}.post li p{margin-top:0}
